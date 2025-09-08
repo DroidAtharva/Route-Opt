@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>{{ action }}</h2>
+  <form method="POST">
+    <div class="mb-3">{{ form.name.label }} {{ form.name(class="form-control") }}</div>
+    <div class="mb-3">{{ form.address.label }} {{ form.address(class="form-control") }}</div>
+    <div class="row">
+      <div class="col">{{ form.lat.label }} {{ form.lat(class="form-control") }}</div>
+      <div class="col">{{ form.lng.label }} {{ form.lng(class="form-control") }}</div>
+    </div>
+    <div class="mt-3"><button class="btn btn-primary">{{ form.submit.label.text }}</button></div>
+  </form>
+{% endblock %}

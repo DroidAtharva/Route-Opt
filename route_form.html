@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <h2>{{ action }}</h2>
+      <form method="POST">
+        <div class="mb-3">
+          {{ form.name.label }}
+          {{ form.name(class="form-control") }}
+          {% for err in form.name.errors %}
+            <div class="text-danger small">{{ err }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="mb-3">
+          {{ form.assigned_user_id.label }}
+          {{ form.assigned_user_id(class="form-select") }}
+          {% for err in form.assigned_user_id.errors %}
+            <div class="text-danger small">{{ err }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            {{ form.start_lat.label }}
+            {{ form.start_lat(class="form-control") }}
+            {% for err in form.start_lat.errors %}
+              <div class="text-danger small">{{ err }}</div>
+            {% endfor %}
+          </div>
+          <div class="col-md-6 mb-3">
+            {{ form.start_lng.label }}
+            {{ form.start_lng(class="form-control") }}
+            {% for err in form.start_lng.errors %}
+              <div class="text-danger small">{{ err }}</div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            {{ form.end_lat.label }}
+            {{ form.end_lat(class="form-control") }}
+            {% for err in form.end_lat.errors %}
+              <div class="text-danger small">{{ err }}</div>
+            {% endfor %}
+          </div>
+          <div class="col-md-6 mb-3">
+            {{ form.end_lng.label }}
+            {{ form.end_lng(class="form-control") }}
+            {% for err in form.end_lng.errors %}
+              <div class="text-danger small">{{ err }}</div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="mb-3">
+          {{ form.journey_mode.label }}
+          {{ form.journey_mode(class="form-select") }}
+          {% for err in form.journey_mode.errors %}
+            <div class="text-danger small">{{ err }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="mt-3">
+          <button class="btn btn-primary">{{ form.submit.label.text }}</button>
+          <a href="{{ url_for('main.routes') }}" class="btn btn-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

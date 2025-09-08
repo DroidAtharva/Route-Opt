@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <h2>{{ action }}</h2>
+      <form method="POST">
+        <div class="mb-3">
+          {{ form.company_name.label }}
+          {{ form.company_name(class="form-control") }}
+          {% for err in form.company_name.errors %}
+            <div class="text-danger small">{{ err }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="mb-3">
+          {{ form.contact_person.label }}
+          {{ form.contact_person(class="form-control") }}
+          {% for err in form.contact_person.errors %}
+            <div class="text-danger small">{{ err }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="mb-3">
+          {{ form.email.label }}
+          {{ form.email(class="form-control") }}
+          {% for err in form.email.errors %}
+            <div class="text-danger small">{{ err }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="mb-3">
+          {{ form.phone.label }}
+          {{ form.phone(class="form-control") }}
+          {% for err in form.phone.errors %}
+            <div class="text-danger small">{{ err }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="mb-3">
+          {{ form.address.label }}
+          {{ form.address(class="form-control", rows="3") }}
+          {% for err in form.address.errors %}
+            <div class="text-danger small">{{ err }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="mb-3">
+          {{ form.subscription_id.label }}
+          {{ form.subscription_id(class="form-select") }}
+          {% for err in form.subscription_id.errors %}
+            <div class="text-danger small">{{ err }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="mt-3">
+          <button class="btn btn-primary">{{ form.submit.label.text }}</button>
+          <a href="{{ url_for('main.distributors') }}" class="btn btn-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

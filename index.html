@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="text-center">
+    <h1>Welcome to Route Optimization & Distribution Management</h1>
+    <p class="lead">Prototype app — register as Distributor, Driver, Shop, Sales or Admin to continue.</p>
+    {% if not current_user.is_authenticated %}
+      <a class="btn btn-primary" href="{{ url_for('main.register') }}">Get started</a>
+    {% endif %}
+  </div>
+{% endblock %}

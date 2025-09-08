@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <h2>{{ action }}</h2>
+      <form method="POST">
+        <div class="mb-3">
+          {{ form.name.label }}
+          {{ form.name(class="form-control") }}
+          {% for err in form.name.errors %}
+            <div class="text-danger small">{{ err }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            {{ form.max_shops.label }}
+            {{ form.max_shops(class="form-control") }}
+            {% for err in form.max_shops.errors %}
+              <div class="text-danger small">{{ err }}</div>
+            {% endfor %}
+          </div>
+          <div class="col-md-6 mb-3">
+            {{ form.max_users.label }}
+            {{ form.max_users(class="form-control") }}
+            {% for err in form.max_users.errors %}
+              <div class="text-danger small">{{ err }}</div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="mb-3">
+          {{ form.price_monthly.label }}
+          {{ form.price_monthly(class="form-control") }}
+          {% for err in form.price_monthly.errors %}
+            <div class="text-danger small">{{ err }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="mb-3">
+          {{ form.features.label }}
+          {{ form.features(class="form-control", rows="4") }}
+          {% for err in form.features.errors %}
+            <div class="text-danger small">{{ err }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="mb-3 form-check">
+          {{ form.is_active(class="form-check-input") }}
+          {{ form.is_active.label(class="form-check-label") }}
+        </div>
+
+        <div class="mt-3">
+          <button class="btn btn-primary">{{ form.submit.label.text }}</button>
+          <a href="{{ url_for('main.subscriptions') }}" class="btn btn-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

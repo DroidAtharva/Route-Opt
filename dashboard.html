@@ -1,0 +1,233 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-fluid">
+  
+  <div class="row mb-4">
+    <div class="col-12">
+      <h2 class="mb-0">Dashboard</h2>
+      <p class="text-muted">Welcome back, <strong>{{ user.username }}</strong> ({{ user.role.title() }})</p>
+    </div>
+  </div>
+
+  
+  <div class="row mb-4">
+    <div class="col-xl-3 col-md-6 mb-4">
+      <div class="card border-left-primary shadow h-100 py-2">
+        <div class="card-body">
+          <div class="row no-gutters align-items-center">
+            <div class="col mr-2">
+              <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Total Shops</div>
+              <div class="h5 mb-0 font-weight-bold text-gray-800" id="total-shops">{{ stats.total_shops }}</div>
+            </div>
+            <div class="col-auto">
+              <i class="fas fa-store fa-2x text-gray-300"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+      <div class="card border-left-success shadow h-100 py-2">
+        <div class="card-body">
+          <div class="row no-gutters align-items-center">
+            <div class="col mr-2">
+              <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Active Routes</div>
+              <div class="h5 mb-0 font-weight-bold text-gray-800" id="active-routes">{{ stats.active_routes }}</div>
+            </div>
+            <div class="col-auto">
+              <i class="fas fa-route fa-2x text-gray-300"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+      <div class="card border-left-info shadow h-100 py-2">
+        <div class="card-body">
+          <div class="row no-gutters align-items-center">
+            <div class="col mr-2">
+              <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Team Members</div>
+              <div class="h5 mb-0 font-weight-bold text-gray-800" id="team-members">{{ stats.team_members }}</div>
+            </div>
+            <div class="col-auto">
+              <i class="fas fa-users fa-2x text-gray-300"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+      <div class="card border-left-warning shadow h-100 py-2">
+        <div class="card-body">
+          <div class="row no-gutters align-items-center">
+            <div class="col mr-2">
+              <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Today's Visits</div>
+              <div class="h5 mb-0 font-weight-bold text-gray-800" id="today-visits">{{ stats.today_visits }}</div>
+            </div>
+            <div class="col-auto">
+              <i class="fas fa-calendar-day fa-2x text-gray-300"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="row">
+    
+    <div class="col-lg-4 mb-4">
+      <div class="card shadow">
+        <div class="card-header py-3">
+          <h6 class="m-0 font-weight-bold text-primary">Quick Actions</h6>
+        </div>
+        <div class="card-body">
+          {% if user.is_admin() %}
+            <a href="{{ url_for('main.distributors') }}" class="btn btn-primary btn-block mb-2">
+              <i class="fas fa-building"></i> Manage Distributors
+            </a>
+            <a href="{{ url_for('main.subscriptions') }}" class="btn btn-info btn-block mb-2">
+              <i class="fas fa-credit-card"></i> Subscription Plans
+            </a>
+          {% endif %}
+          
+          {% if user.is_distributor() %}
+            <a href="{{ url_for('main.shops') }}" class="btn btn-success btn-block mb-2">
+              <i class="fas fa-store"></i> Manage Shops
+            </a>
+            <a href="{{ url_for('main.team_members') }}" class="btn btn-warning btn-block mb-2">
+              <i class="fas fa-users"></i> Team Members
+            </a>
+            <a href="{{ url_for('main.routes') }}" class="btn btn-primary btn-block mb-2">
+              <i class="fas fa-route"></i> Plan Routes
+            </a>
+          {% endif %}
+          
+          {% if user.is_team_member() %}
+            <a href="{{ url_for('main.routes') }}" class="btn btn-primary btn-block mb-2">
+              <i class="fas fa-route"></i> My Routes
+            </a>
+            <a href="{{ url_for('main.record_visit') }}" class="btn btn-success btn-block mb-2">
+              <i class="fas fa-camera"></i> Record Visit
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="col-lg-8 mb-4">
+      <div class="card shadow">
+        <div class="card-header py-3">
+          <h6 class="m-0 font-weight-bold text-primary">Live Tracking</h6>
+        </div>
+        <div class="card-body">
+          <div id="map" style="height: 400px; width: 100%;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="row">
+    <div class="col-lg-12">
+      <div class="card shadow">
+        <div class="card-header py-3">
+          <h6 class="m-0 font-weight-bold text-primary">Recent Activity</h6>
+        </div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-bordered" id="activityTable">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>User</th>
+                  <th>Action</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="activityTableBody">
+                
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<style>
+.border-left-primary {
+  border-left: 0.25rem solid #4e73df !important;
+}
+.border-left-success {
+  border-left: 0.25rem solid #1cc88a !important;
+}
+.border-left-info {
+  border-left: 0.25rem solid #36b9cc !important;
+}
+.border-left-warning {
+  border-left: 0.25rem solid #f6c23e !important;
+}
+.text-xs {
+  font-size: 0.7rem;
+}
+.text-gray-300 {
+  color: #dddfeb !important;
+}
+.text-gray-800 {
+  color: #5a5c69 !important;
+}
+</style>
+
+
+<script src="https://maps.googleapis.com/maps/api/js?key={{ config.GOOGLE_MAPS_API_KEY }}&callback=initMap" async defer></script>
+<script>
+
+function updateDashboard() {
+  fetch('/api/dashboard-stats')
+    .then(response => response.json())
+    .then(data => {
+      document.getElementById('total-shops').textContent = data.total_shops;
+      document.getElementById('active-routes').textContent = data.active_routes;
+      document.getElementById('team-members').textContent = data.team_members;
+      document.getElementById('today-visits').textContent = data.today_visits;
+    })
+    .catch(error => console.error('Error:', error));
+}
+
+
+setInterval(updateDashboard, 30000);
+
+
+function initMap() {
+  // Initialize Google Map
+  const mapOptions = {
+    center: { lat: 19.0760, lng: 72.8777 }, // Default center (Mumbai, India)
+    zoom: 10
+  };
+  const map = new google.maps.Map(document.getElementById('map'), mapOptions);
+
+  // Add a marker at the center
+  const marker = new google.maps.Marker({
+    position: { lat: 19.0760, lng: 72.8777 },
+    map: map,
+    title: 'Default Location'
+  });
+}
+
+
+document.addEventListener('DOMContentLoaded', function() {
+  initMap();
+  updateDashboard();
+});
+</script>
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+{% endblock %}

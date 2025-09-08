@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>{{ action }}</h2>
+  <form method="POST">
+    <div class="mb-3">
+      {{ form.shop_id.label }}
+      {{ form.shop_id(class="form-select") }}
+      {% for err in form.shop_id.errors %}
+        <div class="text-danger small">{{ err }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="mb-3">
+      {{ form.customer_id.label }}
+      {{ form.customer_id(class="form-select") }}
+      {% for err in form.customer_id.errors %}
+        <div class="text-danger small">{{ err }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="row">
+      <div class="col mb-3">
+        {{ form.lat.label }}
+        {{ form.lat(class="form-control") }}
+        {% for err in form.lat.errors %}
+          <div class="text-danger small">{{ err }}</div>
+        {% endfor %}
+      </div>
+      <div class="col mb-3">
+        {{ form.lng.label }}
+        {{ form.lng(class="form-control") }}
+        {% for err in form.lng.errors %}
+          <div class="text-danger small">{{ err }}</div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="mt-3">
+      <button class="btn btn-primary">{{ form.submit.label.text }}</button>
+      <a href="{{ url_for('main.orders') }}" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+{% endblock %}
