@@ -1,186 +1,179 @@
-Route Optimization & Distribution Management App
+# 🚚 Route Optimization & Distribution Management App
+
+A **subscription-based SaaS platform** for distributors, sales teams, and delivery teams to optimize routes, manage shop visits, track field staff in real time, and generate performance analytics using map-based intelligence.
+
+---
+
+## 📌 Problem Statement
+
+Distributors managing large numbers of shops and field employees often face:
+- Inefficient delivery routes
+- High fuel and time costs
+- Lack of real-time visibility of field staff
+- Missed or fake shop visits
+- Poor performance tracking
+
+This application solves these problems through **route optimization, live tracking, offline support, and analytics**.
+
+---
+
+## ✨ Features
+
+### 🧑‍💼 Distributor Dashboard
+- Add and manage distributors
+- Assign geographic areas
+- Manage subscription plans
+- Add and manage team members:
+  - Delivery Boys
+  - Sales Executives
+  - Marketing Executives
+
+---
 
-A subscription-based SaaS platform designed for distributors, sales teams, and delivery teams to optimize routes, manage shop visits, track field staff, and improve operational efficiency using map-based intelligence.
+### 🏪 Shop / Customer Management
+- Upload or manually add **10,000+ shops**
+- Store shop details:
+  - Name
+  - Contact
+  - Address
+  - Latitude & Longitude
+- Shop status tracking:
+  - Open
+  - Closed
+  - Permanently Shut
+- Upload photo proof for closed shops
+- Add visit remarks (payment pending, owner unavailable, etc.)
 
-📌 Overview
+---
 
-The Route Optimization & Distribution Management App helps distributors efficiently plan and monitor deliveries and sales activities across assigned regions. With real-time tracking, optimized routing, offline updates, and detailed performance reports, the platform reduces fuel costs, saves time, and improves accountability.
+### 📱 Field Team Mobile App
+- Route planning with:
+  - Start point
+  - Multiple stops
+  - End destination
+- Optimized routing using Maps API
+- Time and distance estimation
+- Journey modes:
+  - Walking
+  - Bike
+  - Vehicle
+- Daily route planner
+- Offline updates with auto-sync
 
-✨ Key Features
-🧑‍💼 Distributor Panel
+---
 
-Add and manage distributors
+### 📍 Real-Time Tracking & Reports
+- Live GPS tracking of field staff
+- Track:
+  - Visited shops
+  - Pending shops
+- Performance reports:
+  - Distance covered
+  - Time spent
+  - Sales completed
 
-Assign distributors to specific geographic areas
+---
 
-Manage subscription plans
+## 💳 Subscription Plans
 
-Add and manage team members:
+| Plan        | Shops Limit | Users |
+|-------------|------------|-------|
+| Basic       | 1,000      | 5     |
+| Standard    | 5,000      | 20    |
+| Enterprise  | Unlimited  | Unlimited |
 
-Delivery Boys
+---
 
-Sales Executives
+## 🧑‍🔧 User Roles
 
-Marketing Executives
+### Admin (SaaS Owner)
+- Subscription management
+- Billing & payments
+- Platform administration
 
-🏪 Shop / Customer Management
+### Distributor
+- Manage shops and teams
+- Assign routes
+- View reports and analytics
 
-Upload or manually add 10,000+ shops
+### Team Members
+- Access assigned routes
+- Update visit status and remarks
+- Upload photos and payment details
 
-Store shop details:
+---
 
-Name
+## 🧠 Tech Stack
 
-Contact information
+**Frontend**
+- Flutter (Android & iOS)
 
-Address
+**Backend**
+- Node.js / Django REST Framework
 
-Latitude & Longitude
+**Database**
+- PostgreSQL / MongoDB
 
-Track shop status:
+**Maps & Routing**
+- Google Maps API / Mapbox
 
-Open
+**Hosting**
+- AWS / GCP / Azure
 
-Closed
+---
 
-Permanently Shut
+## 🔌 API Support
 
-Upload photo proof for closed shops
+Public APIs available for:
+- Route planning
+- Shop management
+- Team tracking
 
-Add visit remarks:
+Can be integrated into third-party distribution or logistics applications.
 
-Payment pending
+---
 
-Owner not available
+## 🔄 System Flow
 
-Follow-up required
-
-📱 Delivery & Sales Team App
-
-Route planning with:
-
-Starting point
-
-Multiple stops
-
-Final destination
-
-Optimized routes using Maps API
-
-Time estimation with graphical visualization
-
-Journey modes:
-
-Walking
-
-Bike
-
-Vehicle
-
-Daily journey planner
-
-Offline data updates (sync when internet is available)
-
-📍 Real-Time Tracking & Reports
-
-Live tracking of delivery and sales personnel
-
-Monitor:
-
-Visited shops
-
-Pending shops
-
-Performance analytics:
-
-Distance covered
-
-Time spent
-
-Sales completed
-
-💳 Subscription Model
-
-Distributors subscribe based on team size and feature requirements.
-
-Plan	Shops Limit	Users Limit
-Basic	Up to 1,000	5 users
-Standard	Up to 5,000	20 users
-Enterprise	Unlimited	Unlimited
-🧑‍🔧 User Roles
-🔑 Admin (SaaS Owner)
-
-Manage subscriptions
-
-Handle billing & payments
-
-Platform-level administration
-
-🏢 Distributor
-
-Add and manage shops
-
-Assign routes and team members
-
-Monitor reports and performance
-
-🚴 Team Members (Delivery / Sales / Marketing)
-
-View assigned routes
-
-Update visit status and remarks
-
-Upload photos and payment details
-
-🧠 Technical Stack (Suggested)
-
-Frontend: Flutter (Android & iOS)
-
-Backend: Node.js or Django REST Framework
-
-Database: PostgreSQL or MongoDB
-
-Maps & Routing: Google Maps API / Mapbox
-
-Hosting & Cloud: AWS / GCP / Azure
-
-🔌 API Support
-
-The platform provides APIs that can be integrated into third-party applications for route planning and distribution management.
-
-🚀 Future Enhancements
-
-AI-based real-time traffic-aware route optimization
-
-Integrated payment gateway for shop payments
-
-Multi-language support for regional teams
-
-Predictive analytics for sales forecasting
-
-WhatsApp/SMS integration for shop communication
-
-🔄 Application Flow
 Distributor
-   ↓
+↓
 Assign Shops & Team
-   ↓
+↓
 Team Plans Route
-   ↓
-Shop Visits
-   ↓
-Status & Photo Upload
-   ↓
-Data Sync
-   ↓
-Dashboard Reports
+↓
+Visits Shops
+↓
+Uploads Status & Photos
+↓
+Data Syncs to Dashboard
+↓
+Reports Generated
 
-✅ Benefits
 
-Reduced fuel consumption and travel time
+---
 
-Improved transparency and accountability
+## 🚀 Future Enhancements
 
-Fewer missed or fake shop visits
+- AI-based real-time traffic route optimization
+- Integrated payment gateway
+- Multi-language support
+- Sales prediction & analytics
+- WhatsApp/SMS integration
 
-Scalable subscription-based revenue model
+---
+
+## 📦 Installation (Optional – for Developers)
+
+```bash
+# Clone repository
+git clone https://github.com/your-username/route-optimization-app.git
+
+# Backend setup
+cd backend
+npm install   # or pip install -r requirements.txt
+npm start     # or python manage.py runserver
+
+# Frontend setup
+cd frontend
+flutter pub get
+flutter run
